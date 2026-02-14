@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portovolio</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root{
+  --nav-height:80px;
+  --accent:#1e40ff;
+  --max-width:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;background:#000;color:#fff;scroll-behavior:smooth}
+
+/* NAVBAR: fixed, translucent bar with blur and rounded bottom similar foto */
+.nav{
+  position:fixed;inset:0 0 auto 0;height:var(--nav-height);z-index:60;
+  display:flex;align-items:center;justify-content:center;
+  pointer-events:auto;
+  /* background translucent + blur */
+  background: linear-gradient(180deg, rgba(10,14,20,0.45), rgba(10,14,20,0.15));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom-left-radius:18px;
+  border-bottom-right-radius:18px;
+  box-shadow: 0 6px 20px rgba(2,6,23,0.45);
+  padding:0 16px;
+}
+
+/* inner wrapper to align content like in picture (logo left, menu center, icons right) */
+.nav-inner{
+  width:100%;
+  max-width:var(--max-width);
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+/* brand */
+.brand{font-weight:800;font-size:24px;letter-spacing:0.6px}
+.brand .blue{color:var(--accent)}
+.brand .white{color:#fff;opacity:0.95}
+
+/* main menu centered */
+.main-menu{margin:0 auto;display:flex;gap:26px;align-items:center}
+.main-menu a{color:rgba(255,255,255,0.9);text-decoration:none;font-weight:600;font-size:15px;padding:6px 8px}
+.main-menu a:hover{opacity:0.85;transform:translateY(-1px)}
+
+/* right icons */
+.right-icons{display:flex;gap:12px;align-items:center}
+.icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.9);text-decoration:none;font-weight:700}
+
+/* HERO */
+.hero{
+  height:calc(100vh - var(--nav-height));
+  margin-top:var(--nav-height);
+  background-image: url('images/hero.jpg');
+  background-size:cover;background-position:center;
+  position:relative;display:flex;align-items:center;padding:48px 6vw;
+}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(2,6,23,0.55), rgba(2,6,23,0.15));z-index:0}
+.container{position:relative;z-index:2;max-width:900px;color:rgba(255,255,255,0.95)}
+.eyebrow{color:var(--accent);font-weight:800;letter-spacing:2px;margin-bottom:12px}
+h1{font-size:clamp(44px,9vw,110px);line-height:0.95;margin-bottom:14px;font-weight:900}
+.lead{color:rgba(255,255,255,0.82);max-width:720px;margin-bottom:24px}
+.cta{display:inline-block;padding:12px 20px;border-radius:12px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 8px 20px rgba(30,64,255,0.18)}
+
+/* IMAGE SECTIONS */
+.image-section{height:100vh;display:flex;align-items:flex-end;padding:40px 6vw;background-size:cover;background-position:center;position:relative}
+.image-section::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(2,6,23,0.02), rgba(2,6,23,0.6));z-index:0}
+.image-section .content{position:relative;z-index:2;max-width:900px;color:#fff;padding:18px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.02));border-radius:10px}
+.image-section h2{font-size:28px;margin-bottom:6px}
+
+/* footer */
+footer{padding:28px 6vw;text-align:center;background:#031225;color:rgba(255,255,255,0.65)}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .main-menu{display:none}
+  .hero{padding:28px 4vw}
+  h1{font-size:42px}
+  .brand{font-size:20px}
+  .nav{height:64px}
+  .nav-inner{gap:10px}
+}
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR (fixed, translucent, dengan blur) -->
+  <header class="nav" role="banner">
+    <div class="nav-inner">
+      <div class="brand"><span class="blue">Mas</span><span class="white">lipp</span></div>
+
+      <nav class="main-menu" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#info">Information</a>
+        <a href="#about">About</a>
+        <a href="#culture">Culture</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="right-icons">
+        <a href="#" class="icon">T</a>
+        <a href="#" class="icon">t</a>
+        <a href="#" class="icon">ig</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero" role="region" aria-label="Hero">
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="eyebrow">Website Portovolio</div>
+      <h1>Hello!<br>Perkenalan Tentang Saya</h1>
+      <p class="lead">Hallo brother,Saya adalah seorang pelajar yang memiliki minat dalam bidang teknologi, khususnya pemrograman dan pengembangan web. Saya senang belajar hal baru dan terus mengembangkan kemampuan diri.</p>
+      <a class="cta" href="#gallery">Ayo Jelajahi!</a>
+    </div>
+  </section>
+
+  <!-- contoh 4 section gambar (masing-masing full screen) -->
+  <section id="gallery" class="image-section" style="background-image:url('20250201_133925.jpg')">
+    <div class="content"><h2>Biodata Saya</h2><p>Nama : Alif Yusuf <br> Kelas : 10 PPLG1 <br> Umur : 16 Tahun <br> Tanggal lahir : 23-12-2009 <br> Cita-cita : Menjadi ahli di bidang teknologi dan sukses di masa depan. </p></div>
+  </section>
+
+  <section class="image-section" style="background-image:url('202307062306-main.cropped_1688659608.jpg')">
+    <div class="content"><h2>Tujuan saya adalah:</h2><p>-Menguasai dasar-dasar pemrograman (HTML, CSS, JavaScript). <br>-Membuat website sendiri <br>-Menjadi pribadi yang disiplin dan konsisten dalam belajar dan olahraga</p></div>
+  </section>
+
+  <section class="image-section" style="background-image:url('contoh-rekayasa-perangkat-lunak.webp')">
+    <div class="content"><h2>Skill yang Saya Pelajari</h2><p>-Dasar HTML & CSS. <br>-JavaScript dasar <br>-Membuat algoritma dan flowchart <br>-Logika pemrograman C++</p></div>
+  </section>
+
+  <section class="image-section" style="background-image:url('img_1_687f06732c3e4-1753155187.webp')">
+    <div class="content"><h2>Pengalaman Saya</h2><p>-Membuat program sederhana menggunakan JavaScript. <br>-Mengerjakan tugas algoritma <br>-Membuat flowchart game sederhana</p></div>
+  </section>
+
+  <footer>
+    © 2025 Reev — sekian informasi dari saya!.
+  </footer>
+
+</body>
+</html>
